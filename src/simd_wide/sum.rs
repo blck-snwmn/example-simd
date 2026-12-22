@@ -8,7 +8,7 @@ pub fn sum(data: &[f32]) -> f32 {
     let mut acc = f32x8::ZERO;
 
     for chunk in chunks.chunks(8) {
-        let v = f32x8::new(chunk.try_into().unwrap());
+        let v = f32x8::from(<[f32; 8]>::try_from(chunk).unwrap());
         acc += v;
     }
 
