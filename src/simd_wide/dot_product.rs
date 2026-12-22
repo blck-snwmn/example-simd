@@ -9,8 +9,8 @@ pub fn dot_product(a: &[f32], b: &[f32]) -> f32 {
     let mut acc = f32x8::ZERO;
 
     for (a_chunk, b_chunk) in a_chunks.chunks(8).zip(b_chunks.chunks(8)) {
-        let va = f32x8::new(a_chunk.try_into().unwrap());
-        let vb = f32x8::new(b_chunk.try_into().unwrap());
+        let va = f32x8::from(<[f32; 8]>::try_from(a_chunk).unwrap());
+        let vb = f32x8::from(<[f32; 8]>::try_from(b_chunk).unwrap());
         acc += va * vb;
     }
 
